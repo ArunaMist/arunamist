@@ -5,62 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aruna Mist</title>
 
+  <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@700&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to bottom, #5f7ecb, #7fa1ff);
       color: white;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #001f65, #6895fd);
+    }
+
+    /* BACKGROUND */
+    .bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .c1 { width: 300px; height: 300px; background: #6895fd; top: -50px; left: -50px;}
+    .c2 { width: 250px; height: 250px; background: #ffffff; top: 300px; right: -100px;}
+    .c3 { width: 200px; height: 200px; background: #6895fd; bottom: -50px; left: 30%;}
+
+    .container {
+      position: relative;
+      z-index: 2;
+      padding: 60px 20px;
       text-align: center;
     }
 
-    .container {
-      padding: 60px 20px;
-    }
-
-    h1 {
-      font-size: 50px;
-      letter-spacing: 2px;
-      margin-bottom: 10px;
+    .logo {
+      font-family: 'MuseoModerno', sans-serif;
+      font-size: 60px;
+      line-height: 1.1;
+      letter-spacing: 3px;
     }
 
     .tagline {
-      font-size: 18px;
-      margin-bottom: 40px;
+      font-size: 14px;
+      letter-spacing: 4px;
+      margin: 10px 0 40px;
       opacity: 0.9;
-    }
-
-    .btn {
-      display: block;
-      width: 85%;
-      max-width: 320px;
-      margin: 12px auto;
-      padding: 14px;
-      background: white;
-      color: #5f7ecb;
-      text-decoration: none;
-      border-radius: 12px;
-      font-weight: bold;
-      transition: all 0.3s ease;
-    }
-
-    .btn:hover {
-      transform: scale(1.05);
-      background: #eef2ff;
-    }
-
-    .section {
-      margin-top: 60px;
     }
 
     .product {
       width: 200px;
       border-radius: 20px;
       margin: 20px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .card {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 90%;
+      max-width: 350px;
+    }
+
+    .btn {
+      display: block;
+      margin: 10px 0;
+      padding: 14px;
+      background: white;
+      color: #001f65;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #f0f4ff;
+    }
+
+    .benefit {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .testimonial {
+      font-size: 14px;
+      opacity: 0.9;
+      display: none;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      padding: 15px;
+      border-radius: 50%;
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     }
 
     .footer {
-      margin-top: 60px;
+      margin-top: 40px;
       font-size: 12px;
       opacity: 0.7;
     }
@@ -68,27 +121,71 @@
 </head>
 
 <body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="bg-circle c3"></div>
+
   <div class="container">
-    <h1>ARUNA MIST.</h1>
-    <p class="tagline">Fresh • Clean • Confidence</p>
 
-    <!-- FOTO PRODUK (optional) -->
-    <img src="https://via.placeholder.com/200" class="product" alt="Product">
+    <!-- LOGO -->
+    <div class="logo">
+      ARUNA<br>MIST.
+    </div>
 
-    <!-- BUTTON -->
-    <a class="btn" href="https://instagram.com" target="_blank">Instagram</a>
-    <a class="btn" href="https://tiktok.com" target="_blank">TikTok</a>
-    <a class="btn" href="https://shopee.co.id" target="_blank">Shop on Shopee</a>
-    <a class="btn" href="https://wa.me/628xxxxxxxxxx" target="_blank">Chat WhatsApp</a>
+    <div class="tagline">FRESH • CLEAN • CONFIDENCE</div>
 
-    <div class="section">
-      <h2>Why Aruna Mist?</h2>
-      <p>Long-lasting freshness, gentle on skin, and made for your daily confidence.</p>
+    <!-- PRODUCT -->
+    <img src="https://via.placeholder.com/200" class="product">
+
+    <!-- SOCIAL BUTTON -->
+    <div class="card">
+      <a class="btn" href="https://www.instagram.com/arunamistofficial?igsh=MWVmZ2M0dDFjMmpwZQ==" target="_blank">Instagram</a>
+      
+      <a class="btn" href="https://www.tiktok.com/@arunamistofficial?_r=1&_t=ZS-95QMElWuPuz" target="_blank">TikTok</a>
+      
+      <a class="btn" href="https://www.facebook.com/share/1AyhEKRXft/" target="_blank">Facebook</a>
+      
+      <a class="btn" href="https://wa.me/6288212766496" target="_blank">WhatsApp</a>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="card">
+      <h3>Why Aruna Mist?</h3>
+      <div class="benefit">✨ Long-lasting freshness</div>
+      <div class="benefit">🌿 Gentle on skin</div>
+      <div class="benefit">💧 No sticky feeling</div>
+    </div>
+
+    <!-- TESTIMONI -->
+    <div class="card">
+      <h3>What They Say</h3>
+      <div class="testimonial active">“Wangi tahan lama banget!”</div>
+      <div class="testimonial">“Ringan dan nggak bikin iritasi.”</div>
+      <div class="testimonial">“Packaging cantik & minimalis.”</div>
     </div>
 
     <div class="footer">
       © 2026 Aruna Mist
     </div>
+
   </div>
+
+  <!-- FLOAT WA -->
+  <a href="https://wa.me/6288212766496" class="wa-float" target="_blank">💬</a>
+
+  <!-- TESTIMONI AUTO -->
+  <script>
+    let index = 0;
+    const testimonials = document.querySelectorAll(".testimonial");
+
+    setInterval(() => {
+      testimonials[index].classList.remove("active");
+      index = (index + 1) % testimonials.length;
+      testimonials[index].classList.add("active");
+    }, 3000);
+  </script>
+
 </body>
 </html>
